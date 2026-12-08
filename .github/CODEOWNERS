@@ -1,0 +1,92 @@
+* @DataDog/datadog-ci-admins
+
+
+# Commands (grouped by product)
+
+## Software Delivery (label: software-delivery)
+packages/plugin-coverage                       @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/coverage            @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/plugin-deployment                     @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/deployment          @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/plugin-dora                           @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/dora                @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/plugin-junit                          @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/junit               @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/measure             @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/tag                 @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/commands/trace               @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+
+## Static Analysis (label: static-analysis)
+packages/plugin-sarif                    @DataDog/datadog-ci-admins @DataDog/k9-vm-ast
+packages/base/src/commands/sarif         @DataDog/datadog-ci-admins @DataDog/k9-vm-ast
+packages/plugin-sbom                     @DataDog/datadog-ci-admins @DataDog/k9-vm-sca
+packages/base/src/commands/sbom          @DataDog/datadog-ci-admins @DataDog/k9-vm-sca
+
+## RUM (label: rum)
+packages/base/src/commands/dsyms            @DataDog/datadog-ci-admins @DataDog/rum-mobile @DataDog/rum-backend
+packages/base/src/commands/flutter-symbols  @DataDog/datadog-ci-admins @DataDog/rum-mobile @DataDog/rum-backend
+packages/base/src/commands/ppdb-symbols     @DataDog/datadog-ci-admins @DataDog/rum-mobile @DataDog/rum-backend
+packages/base/src/commands/react-native     @DataDog/datadog-ci-admins @DataDog/rum-mobile @DataDog/rum-backend
+packages/base/src/commands/sourcemaps       @DataDog/datadog-ci-admins @DataDog/rum-browser @DataDog/rum-backend
+packages/base/src/commands/unity-symbols    @DataDog/datadog-ci-admins @DataDog/rum-mobile @DataDog/rum-backend
+packages/base/src/commands/wasm-symbols     @DataDog/datadog-ci-admins @DataDog/rum-browser @DataDog/rum-backend
+
+## Serverless (label: serverless)
+packages/plugin-aas                                  @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/commands/aas                       @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/plugin-cloud-run                            @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/commands/cloud-run                 @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/plugin-container-app                        @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/commands/container-app             @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/plugin-ecs-fargate                          @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/commands/ecs-fargate               @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/plugin-lambda                               @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/commands/lambda                    @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/plugin-stepfunctions                        @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/commands/stepfunctions             @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+packages/base/src/helpers/serverless                 @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+e2e/serverless/                                      @DataDog/datadog-ci-admins @DataDog/serverless-onboarding-and-enablement
+
+## Source Code Integration (label: source-code-integration)
+packages/base/src/commands/git-metadata         @DataDog/datadog-ci-admins @DataDog/source-code-integration
+packages/base/src/commands/gate                 @DataDog/datadog-ci-admins @DataDog/source-code-integration
+packages/plugin-gate                            @DataDog/datadog-ci-admins @DataDog/source-code-integration
+
+## Synthetics (label: synthetics)
+packages/plugin-synthetics              @DataDog/datadog-ci-admins @DataDog/synthetics-orchestrating-managing
+packages/base/src/commands/synthetics   @DataDog/datadog-ci-admins @DataDog/synthetics-orchestrating-managing
+
+## Profiling (label: profiling)
+packages/base/src/commands/elf-symbols  @DataDog/datadog-ci-admins @DataDog/profiling-full-host
+
+## Code Intelligence (label: code-intelligence)
+packages/plugin-terraform                     @DataDog/datadog-ci-admins @DataDog/iac-platform
+packages/base/src/commands/terraform          @DataDog/datadog-ci-admins @DataDog/iac-platform
+
+# Shared utilities
+
+## Git
+packages/base/src/helpers/git  @DataDog/datadog-ci-admins @DataDog/source-code-integration
+
+## CI
+packages/base/src/helpers/file-finder.ts                       @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/helpers/filereader.ts                        @DataDog/datadog-ci-admins @DataDog/ci-app-backend
+packages/base/src/helpers/ci.ts                                @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+packages/base/src/helpers/tags.ts                              @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+packages/base/src/helpers/user-provided-git.ts                 @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+packages/base/src/helpers/**tests**/ci-env                     @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+packages/base/src/helpers/**tests**/ci.test.ts                 @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+packages/base/src/helpers/**tests**/tags.test.ts               @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+packages/base/src/helpers/**tests**/user-provided-git.test.ts  @DataDog/datadog-ci-admins @DataDog/ci-app-backend @DataDog/synthetics-orchestrating-managing
+
+
+# Documentation
+*.md  @DataDog/datadog-ci-admins @DataDog/documentation
+
+# Agent config (no docs review needed)
+AGENTS.md       @DataDog/datadog-ci-admins
+CLAUDE.md       @DataDog/datadog-ci-admins
+.claude/        @DataDog/datadog-ci-admins
+
+# Agent-generated plans (no docs review needed)
+plans/          @DataDog/datadog-ci-admins

@@ -1,0 +1,15 @@
+{
+  "plugins": {
+    "@datadog/datadog-ci-plugin-lambda": {
+      "bundle": {
+        "extraBundlePatterns": [
+          "./src/functions/*.ts"
+        ],
+        "extraBundleExternalPatterns": [
+          "@aws-sdk/",
+          "@smithy/"
+        ]
+      }
+    }
+  }
+}

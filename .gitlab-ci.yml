@@ -1,0 +1,82 @@
+stages:
+  - build
+  - release
+  - catalog
+
+build-docker-image:
+  stage: build
+  only: ['tags']
+  when: manual
+  allow_failure: false
+  tags: ['arch:amd64']
+  image: 486234852809.dkr.ecr.us-east-1.amazonaws.com/docker:24.0.4-gbi-focal
+  script:
+    - cd container
+    - docker buildx build
+      --platform linux/amd64,linux/arm64/v8
+      --build-arg "VERSION=${CI_COMMIT_TAG}"
+      --tag "registry.ddbuild.io/ci/datadog-ci:v${CI_PIPELINE_ID}-${CI_COMMIT_SHORT_SHA}"
+      --push
+      .
+
+.docker_publish_job_definition:
+  image: registry.ddbuild.io/agent-delivery/dd-pkg@sha256:aa20db8bf104f510a2bd4c46e941f0dfb426cb460fcbbdc5f07797de4aa51167
+  tags: ["arch:arm64"]
+  variables:
+    IMG_SIGNING: "false"
+    PUBLIC_IMAGES_PUBLISH_TIMEOUT: "1800"
+  script:
+    - |
+      set -euo pipefail
+      dd-pkg version
+      args=(publish-image --timeout "${PUBLIC_IMAGES_PUBLISH_TIMEOUT}" --poll-interval 30 --signing="${IMG_SIGNING}")
+      if [[ -n "${IMG_REGISTRIES:-}" ]]; then args+=(--registries "${IMG_REGISTRIES}"); fi
+      if [[ -n "${IMG_SOURCES:-}" ]]; then args+=(--sources "${IMG_SOURCES}"); fi
+      if [[ -n "${IMG_DESTINATIONS:-}" ]]; then args+=(--destinations "${IMG_DESTINATIONS}"); fi
+      if [[ -n "${IMG_DESTINATIONS_REGEX:-}" ]]; then args+=(--regex-expression "${IMG_DESTINATIONS_REGEX}"); fi
+      if [[ -n "${IMG_DESTINATIONS_REGEX_REPL:-}" ]]; then args+=(--regex-replacement "${IMG_DESTINATIONS_REGEX_REPL}"); fi
+      if [[ -n "${IMG_TAG_REFERENCE:-}" ]]; then args+=(--tag-reference "${IMG_TAG_REFERENCE}"); fi
+      if [[ -n "${IMG_NEW_TAGS:-}" ]]; then args+=(--new-tags "${IMG_NEW_TAGS}"); fi
+      dd-pkg "${args[@]}"
+
+publish-docker-image:
+  stage: release
+  only: ['tags']
+  needs: ['build-docker-image']
+  extends: .docker_publish_job_definition
+  variables:
+    IMG_SOURCES: registry.ddbuild.io/ci/datadog-ci:v${CI_PIPELINE_ID}-${CI_COMMIT_SHORT_SHA}
+    IMG_DESTINATIONS: ci:${CI_COMMIT_TAG},ci:latest
+    IMG_REGISTRIES: public
+    IMG_SIGNING: 'false'
+
+catalog-endpoints-generate:
+  stage: catalog
+  only: ['master']
+  tags: ['arch:amd64']
+  image: registry.ddbuild.io/images/mirror/node:22
+  script:
+    - yarn install --immutable
+    - yarn catalog-endpoints
+  artifacts:
+    paths:
+      - endpoints.csv
+    expire_in: 1 hour
+
+catalog-endpoints-upload:
+  stage: catalog
+  only: ['master']
+  needs: ['catalog-endpoints-generate']
+  tags: ['arch:amd64']
+  image: registry.ddbuild.io/images/aws-cli:2.33.12
+  id_tokens:
+    CI_IDENTITIES_GITLAB_ID_TOKEN:
+      aud: ci-identities
+  variables:
+    CI_IDENTITIES_CLIENT_VERSION: v0.6.6
+  before_script:
+    - aws s3 cp "s3://binaries-ddbuild-io-prod/ci-identities/ci-identities-gitlab-job-client/versions/${CI_IDENTITIES_CLIENT_VERSION}/ci-identities-gitlab-job-client-linux-amd64" "${CI_PROJECT_DIR}/ci-identities-gitlab-job-client"
+    - chmod +x "${CI_PROJECT_DIR}/ci-identities-gitlab-job-client"
+  script:
+    - ${CI_PROJECT_DIR}/ci-identities-gitlab-job-client assume-role
+    - aws s3 cp endpoints.csv s3://dd-datadog-ci/endpoints.csv
